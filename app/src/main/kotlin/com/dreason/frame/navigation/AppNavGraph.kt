@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Rule
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Icon
@@ -23,6 +24,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.dreason.frame.ui.home.HomeScreen
 import com.dreason.frame.ui.logs.LogScreen
+import com.dreason.frame.ui.pdf.PdfReaderScreen
 import com.dreason.frame.ui.rules.RuleListScreen
 import com.dreason.frame.ui.servers.ServerListScreen
 
@@ -35,6 +37,7 @@ enum class TopLevelRoute(
     SERVERS("servers", "伺服器", Icons.Default.Storage),
     RULES("rules", "規則", Icons.Default.Rule),
     LOGS("logs", "日誌", Icons.Default.List),
+    PDF("pdf", "PDF", Icons.Default.PictureAsPdf),
 }
 
 @Composable
@@ -74,6 +77,7 @@ fun AppNavGraph() {
             composable(TopLevelRoute.SERVERS.route) { ServerListScreen() }
             composable(TopLevelRoute.RULES.route) { RuleListScreen() }
             composable(TopLevelRoute.LOGS.route) { LogScreen() }
+            composable(TopLevelRoute.PDF.route) { PdfReaderScreen() }
         }
     }
 }
